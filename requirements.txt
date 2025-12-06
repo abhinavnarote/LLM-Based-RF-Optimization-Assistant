@@ -1,0 +1,8 @@
+
+pandas
+numpy
+scikit-learn
+streamlit
+openai
+geopandas; python_version >= '3.8'
+matplotlib
