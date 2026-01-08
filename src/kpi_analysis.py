@@ -24,7 +24,17 @@ def get_worst_cells(df, metric='drop_rate_pct', n=10):
 
 if __name__ == '__main__':
     import sys
-    path = sys.argv[1] if len(sys.argv)>1 else '../data/sample_kpis.csv'
+    DEFAULT_PATH = "/Users/abhinav/Abhinav/MS/Profile/LLM-Based-RF-Optimization-Assistant/data/sample_kpis.csv"
+
+# Only use sys.argv if running from TERMINAL (not Jupyter)
+#if len(sys.argv) > 1 and sys.argv[1].endswith(".csv"):
+   # path = sys.argv[1]
+#else:
+    #path = DEFAULT_PATH
+
+   
+    path = "/Users/abhinav/Abhinav/MS/Profile/LLM-Based-RF-Optimization-Assistant/data/sample_kpis.csv"
+    # Load the file
     df = pd.read_csv(path, parse_dates=['timestamp'])
     print('Top 10 cells by PRB utilization:')
     print(rank_cells_by_metric(df, 'prb_util_pct', 10).to_string(index=False))

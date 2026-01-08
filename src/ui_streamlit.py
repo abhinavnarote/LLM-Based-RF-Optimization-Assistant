@@ -1,9 +1,10 @@
 
 import streamlit as st
 import pandas as pd
-from src.preprocess import load_kpi_csv, basic_clean, add_simple_features
+from src.preprocess1 import load_kpi_csv, basic_clean, add_simple_features
 from src.kpi_analysis import rank_cells_by_metric, detect_anomalies, get_worst_cells
-from src.llm_engine import build_prompt, call_openai
+from src.llm_engine1 import build_prompt, call_openai
+
 
 st.set_page_config(page_title='AI RF Optimization Assistant', layout='wide')
 
@@ -12,7 +13,7 @@ uploaded = st.file_uploader('Upload KPI CSV', type=['csv'])
 
 if uploaded is None:
     st.info('No file uploaded. Using sample dataset included in repo.')
-    df = load_kpi_csv('../data/sample_kpis.csv')
+    df = load_kpi_csv('/Users/abhinav/Abhinav/MS/Profile/LLM-Based-RF-Optimization-Assistant/data')
 else:
     df = load_kpi_csv(uploaded)
 
